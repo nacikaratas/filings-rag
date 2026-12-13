@@ -142,30 +142,38 @@ class PgRepository:
         return StoredDocument(**row) if row else None
 
     def save_filing(self, filing: NewFiling) -> tuple[int, bool]:
+        try:
+            return self._insert_filing(filing)
+        except psycopg.errors.UniqueViolation as exc:
+            # Two uploads of the same bytes AND slug can collide on the slug index before ON CONFLICT (sha256) gets
+            # to decide (found by the 8-thread test). Once the winner has committed, the loser sees its row.
+            existing = self.find_by_sha(filing.sha256)
+            if existing is not None:
+                return existing.id, False
+            raise Conflict(f"a different filing already uses the slug {filing.slug!r}") from exc
+
+    def _insert_filing(self, filing: NewFiling) -> tuple[int, bool]:
         meta = filing.meta
         with self.pool.connection() as conn, conn.transaction():
-            try:
-                row = conn.execute(
-                    """INSERT INTO documents (slug, company, title, fiscal_year, doc_type, language, sha256, pdf,
-                                              page_count, embedding_model)
-                       VALUES (%s, %s, %s, %s, %s, %s::regconfig, %s, %s, %s, %s)
-                       ON CONFLICT (sha256) DO NOTHING
-                       RETURNING id""",
-                    (
-                        filing.slug,
-                        meta.company,
-                        meta.title,
-                        meta.fiscal_year,
-                        meta.doc_type,
-                        meta.language,
-                        filing.sha256,
-                        filing.data,
-                        len(filing.document.pages),
-                        filing.embedding_model,
-                    ),
-                ).fetchone()
-            except psycopg.errors.UniqueViolation as exc:
-                raise Conflict(f"a different filing already uses the slug {filing.slug!r}") from exc
+            row = conn.execute(
+                """INSERT INTO documents (slug, company, title, fiscal_year, doc_type, language, sha256, pdf,
+                                          page_count, embedding_model)
+                   VALUES (%s, %s, %s, %s, %s, %s::regconfig, %s, %s, %s, %s)
+                   ON CONFLICT (sha256) DO NOTHING
+                   RETURNING id""",
+                (
+                    filing.slug,
+                    meta.company,
+                    meta.title,
+                    meta.fiscal_year,
+                    meta.doc_type,
+                    meta.language,
+                    filing.sha256,
+                    filing.data,
+                    len(filing.document.pages),
+                    filing.embedding_model,
+                ),
+            ).fetchone()
             if row is None:  # same bytes were ingested concurrently; the other transaction won
                 existing = conn.execute("SELECT id FROM documents WHERE sha256 = %s", (filing.sha256,)).fetchone()
                 assert existing is not None

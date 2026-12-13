@@ -32,6 +32,7 @@ from filings_rag.domain.text import count_tokens, sentence_spans
 
 _DIGITS = re.compile(r"\d+")
 _TERMINAL = (".", ":", "!", "?")
+_SAME_SIZE = 0.5  # points
 
 
 @dataclass(frozen=True)
@@ -104,6 +105,7 @@ class Chunker:
         builder = _ChunkBuilder(self.policy, meta)
         paragraph = _Paragraph()
         heading_lines: list[str] = []
+        heading_size = 0.0
         last_line: Line | None = None
 
         def end_paragraph() -> None:
@@ -126,7 +128,12 @@ class Chunker:
                     continue
                 if block.size >= body_size * self.policy.heading_size_ratio and len(block.text) < 120:
                     end_paragraph()
+                    if heading_lines and abs(block.size - heading_size) > _SAME_SIZE:
+                        # a title followed by a smaller heading: two headings, not one two-line heading
+                        builder.start_section(" ".join(heading_lines))
+                        heading_lines = []
                     heading_lines.append(block.text.strip())
+                    heading_size = block.size
                     last_line = None
                     continue
                 if heading_lines:

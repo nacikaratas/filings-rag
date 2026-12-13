@@ -152,7 +152,7 @@ def create_app(container: Container) -> FastAPI:
     def page(document_id: int, page_no: int) -> dict[str, Any]:
         return container.repo.page_view(document_id, page_no)
 
-    @app.get("/documents/{document_id}/pages/{page_no}.png", response_class=Response)
+    @app.get("/documents/{document_id}/pages/{page_no}/image.png", response_class=Response)
     def page_image(document_id: int, page_no: int) -> Response:
         doc = container.repo.get_document(document_id)
         png = container.renderer.render_png(doc.sha256, container.repo.document_pdf(document_id), page_no)
