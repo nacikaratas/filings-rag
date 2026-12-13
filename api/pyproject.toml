@@ -1,0 +1,27 @@
+[project]
+name = "filings-rag"
+version = "1.0.0"
+description = "Citation-grounded RAG over annual reports and disclosures: hybrid search (full-text + pgvector, RRF) in one SQL query"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["testcontainers.*", "pdfplumber.*", "pypdfium2.*", "reportlab.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: needs Docker (PostgreSQL + pgvector via Testcontainers)"]
