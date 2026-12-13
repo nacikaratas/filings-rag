@@ -1,0 +1,88 @@
+{
+  "config": {
+    "embedder": "hashing-v1",
+    "writer": "extractive",
+    "ef_search": 80
+  },
+  "questions": 44,
+  "answerable": 40,
+  "k": 10,
+  "retrieval": {
+    "lexical": {
+      "recall@1": 0.625,
+      "recall@3": 0.85,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "mrr": 0.7515,
+      "p50_ms": 7.58,
+      "p95_ms": 9.19
+    },
+    "vector": {
+      "recall@1": 0.55,
+      "recall@3": 0.825,
+      "recall@5": 0.95,
+      "recall@10": 1.0,
+      "mrr": 0.7019,
+      "p50_ms": 5.61,
+      "p95_ms": 8.27
+    },
+    "hybrid": {
+      "recall@1": 0.675,
+      "recall@3": 0.85,
+      "recall@5": 0.95,
+      "recall@10": 1.0,
+      "mrr": 0.7888,
+      "p50_ms": 9.59,
+      "p95_ms": 14.98
+    },
+    "hybrid+rerank": {
+      "recall@1": 0.8,
+      "recall@3": 0.95,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.8779,
+      "p50_ms": 11.71,
+      "p95_ms": 16.58
+    }
+  },
+  "recall@5_by_kind": {
+    "cross_lingual": {
+      "lexical": 0.3333,
+      "vector": 0.6667,
+      "hybrid": 0.6667,
+      "hybrid+rerank": 1.0
+    },
+    "fact": {
+      "lexical": 0.913,
+      "vector": 0.9565,
+      "hybrid": 0.9565,
+      "hybrid+rerank": 1.0
+    },
+    "filter": {
+      "lexical": 1.0,
+      "vector": 1.0,
+      "hybrid": 1.0,
+      "hybrid+rerank": 1.0
+    },
+    "paraphrase": {
+      "lexical": 1.0,
+      "vector": 1.0,
+      "hybrid": 1.0,
+      "hybrid+rerank": 1.0
+    },
+    "table": {
+      "lexical": 1.0,
+      "vector": 1.0,
+      "hybrid": 1.0,
+      "hybrid+rerank": 1.0
+    }
+  },
+  "answers": {
+    "writer": "extractive",
+    "accuracy": 0.775,
+    "grounded_rate": 1.0,
+    "citation_precision": 0.725,
+    "abstention_on_unanswerable": 1.0,
+    "false_abstention": 0.15
+  }
+}
