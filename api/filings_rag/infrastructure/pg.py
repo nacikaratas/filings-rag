@@ -83,8 +83,11 @@ fused AS (
 
 
 def _search_sql(mode: SearchMode) -> str:
-    ctes = ["q AS (SELECT or_tsquery('english', %(text)s) || or_tsquery('turkish', %(text)s) AS tsq)"]
-    ctes.append(f"allowed AS ({_FILTERS})")
+    # NOT MATERIALIZED matters (found with EXPLAIN on 19k chunks, docs/database.md): a CTE referenced twice is
+    # materialized by default, which hides the filter from the vector arm (HNSW lost to a seq scan, 100 ms) and the
+    # constant tsquery from the planner (no selectivity estimate, so the GIN index was never chosen).
+    ctes = ["q AS NOT MATERIALIZED (SELECT or_tsquery('english', %(text)s) || or_tsquery('turkish', %(text)s) AS tsq)"]
+    ctes.append(f"allowed AS NOT MATERIALIZED ({_FILTERS})")
     if mode in ("lexical", "hybrid"):
         ctes.append(_LEXICAL)
     if mode in ("vector", "hybrid"):

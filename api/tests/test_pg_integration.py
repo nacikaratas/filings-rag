@@ -285,3 +285,7 @@ def test_evaluation_end_to_end(container: Container) -> None:
     run_id = container.repo.save_eval_run({"test": True}, summary, items)
     latest = container.repo.latest_eval_run()
     assert latest is not None and latest["id"] == run_id
+
+
+def test_planner_cost_migration_applies_to_new_sessions(conn: Conn) -> None:
+    assert _scalar(conn, "SHOW random_page_cost") == "1.1"
