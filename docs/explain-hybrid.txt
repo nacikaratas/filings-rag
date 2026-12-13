@@ -1,0 +1,346 @@
+chunks: 19,248 · HNSW index 75 MB · GIN index 5880 kB
+
+=== BEFORE migration 0002: hybrid with random_page_cost = 4 ===
+query: 'fraud loss rate basis points' filters: none
+
+Limit  (cost=6154.85..6154.87 rows=10 width=606) (actual time=35.139..35.145 rows=10 loops=1)
+  Buffers: shared hit=7110 read=102 written=71
+  CTE vec
+    ->  Limit  (cost=1965.51..2068.91 rows=40 width=16) (actual time=1.388..1.631 rows=40 loops=1)
+          Buffers: shared hit=1397 read=17
+          ->  Nested Loop  (cost=1965.51..51721.06 rows=19248 width=16) (actual time=1.387..1.627 rows=40 loops=1)
+                Buffers: shared hit=1397 read=17
+                ->  Index Scan using chunks_embedding_hnsw_idx on chunks c_2  (cost=1965.23..50596.84 rows=19248 width=34) (actual time=1.347..1.383 rows=40 loops=1)
+                      Order By: (embedding <=> '[...768 dims...]'::vector)
+                      Buffers: shared hit=1196 read=17
+                ->  Memoize  (cost=0.29..0.31 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=40)
+                      Cache Key: c_2.document_id
+                      Cache Mode: logical
+                      Hits: 0  Misses: 40  Evictions: 0  Overflows: 0  Memory Usage: 5kB
+                      Buffers: shared hit=81
+                      ->  Index Only Scan using documents_pkey on documents d_2  (cost=0.28..0.30 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=40)
+                            Index Cond: (id = c_2.document_id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=81
+  ->  Sort  (cost=4085.93..4086.03 rows=40 width=606) (actual time=35.138..35.143 rows=10 loops=1)
+        Sort Key: ((COALESCE(('1'::double precision / (('60'::smallint + l.rnk))::double precision), '0'::double precision) + COALESCE(('1'::double precision / (('60'::smallint + (row_number() OVER (?))))::double precision), '0'::double precision))) DESC, c.id
+        Sort Method: top-N heapsort  Memory: 37kB
+        Buffers: shared hit=7110 read=102 written=71
+        ->  Nested Loop  (cost=3778.59..4085.07 rows=40 width=606) (actual time=34.857..35.083 rows=74 loops=1)
+              Buffers: shared hit=7110 read=102 written=71
+              ->  Nested Loop  (cost=3778.31..4071.97 rows=40 width=547) (actual time=34.853..34.996 rows=74 loops=1)
+                    Buffers: shared hit=6888 read=102 written=71
+                    ->  Hash Full Join  (cost=3778.02..3779.77 rows=40 width=44) (actual time=34.847..34.873 rows=74 loops=1)
+                          Hash Cond: (vec.id = l.id)
+                          Buffers: shared hit=6666 read=102 written=71
+                          ->  WindowAgg  (cost=1.86..2.66 rows=40 width=24) (actual time=1.657..1.668 rows=40 loops=1)
+                                Buffers: shared hit=1397 read=17
+                                ->  Sort  (cost=1.86..1.96 rows=40 width=16) (actual time=1.654..1.656 rows=40 loops=1)
+                                      Sort Key: vec.dist, vec.id
+                                      Sort Method: quicksort  Memory: 26kB
+                                      Buffers: shared hit=1397 read=17
+                                      ->  CTE Scan on vec  (cost=0.00..0.80 rows=40 width=16) (actual time=1.390..1.640 rows=40 loops=1)
+                                            Buffers: shared hit=1397 read=17
+                          ->  Hash  (cost=3775.66..3775.66 rows=40 width=20) (actual time=33.185..33.188 rows=40 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                Buffers: shared hit=5269 read=85 written=71
+                                ->  Subquery Scan on l  (cost=3775.16..3775.66 rows=40 width=20) (actual time=33.169..33.179 rows=40 loops=1)
+                                      Buffers: shared hit=5269 read=85 written=71
+                                      ->  Limit  (cost=3775.16..3775.26 rows=40 width=20) (actual time=33.168..33.174 rows=40 loops=1)
+                                            Buffers: shared hit=5269 read=85 written=71
+                                            ->  Sort  (cost=3775.16..3785.77 rows=4244 width=20) (actual time=33.167..33.171 rows=40 loops=1)
+                                                  Sort Key: (row_number() OVER (?))
+                                                  Sort Method: top-N heapsort  Memory: 27kB
+                                                  Buffers: shared hit=5269 read=85 written=71
+                                                  ->  WindowAgg  (cost=3545.51..3641.00 rows=4244 width=20) (actual time=32.718..33.032 rows=1203 loops=1)
+                                                        Buffers: shared hit=5269 read=85 written=71
+                                                        ->  Sort  (cost=3545.51..3556.12 rows=4244 width=12) (actual time=32.709..32.750 rows=1203 loops=1)
+                                                              Sort Key: (ts_rank_cd(c_1.tsv, '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery, 1)) DESC, c_1.id
+                                                              Sort Method: quicksort  Memory: 95kB
+                                                              Buffers: shared hit=5269 read=85 written=71
+                                                              ->  Hash Join  (cost=87.42..3289.79 rows=4244 width=12) (actual time=0.674..32.312 rows=1203 loops=1)
+                                                                    Hash Cond: (c_1.document_id = d_1.id)
+                                                                    Buffers: shared hit=5269 read=85 written=71
+                                                                    ->  Seq Scan on chunks c_1  (cost=0.00..3180.60 rows=4244 width=542) (actual time=0.061..21.386 rows=1203 loops=1)
+                                                                          Filter: (tsv @@ '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery)
+                                                                          Rows Removed by Filter: 18045
+                                                                          Buffers: shared hit=5261 read=85 written=71
+                                                                    ->  Hash  (cost=62.35..62.35 rows=2005 width=8) (actual time=0.323..0.323 rows=2005 loops=1)
+                                                                          Buckets: 2048  Batches: 1  Memory Usage: 95kB
+                                                                          Buffers: shared hit=8
+                                                                          ->  Index Only Scan using documents_pkey on documents d_1  (cost=0.28..62.35 rows=2005 width=8) (actual time=0.008..0.153 rows=2005 loops=1)
+                                                                                Heap Fetches: 0
+                                                                                Buffers: shared hit=8
+                    ->  Index Scan using chunks_pkey on chunks c  (cost=0.29..7.30 rows=1 width=503) (actual time=0.001..0.001 rows=1 loops=74)
+                          Index Cond: (id = COALESCE(l.id, vec.id))
+                          Buffers: shared hit=222
+              ->  Index Scan using documents_pkey on documents d  (cost=0.28..0.31 rows=1 width=67) (actual time=0.001..0.001 rows=1 loops=74)
+                    Index Cond: (id = c.document_id)
+                    Buffers: shared hit=222
+Planning:
+  Buffers: shared hit=38
+Planning Time: 1.402 ms
+Execution Time: 35.227 ms
+
+=== lexical arm only ===
+query: 'fraud loss rate basis points' filters: none
+
+Limit  (cost=3266.53..3266.56 rows=10 width=606) (actual time=12.765..12.769 rows=10 loops=1)
+  Buffers: shared hit=1204
+  ->  Sort  (cost=3266.53..3266.63 rows=40 width=606) (actual time=12.764..12.767 rows=10 loops=1)
+        Sort Key: (('1'::double precision / (('60'::smallint + (row_number() OVER (?))))::double precision)) DESC, c.id
+        Sort Method: top-N heapsort  Memory: 35kB
+        Buffers: shared hit=1204
+        ->  Nested Loop  (cost=3164.27..3265.67 rows=40 width=606) (actual time=12.620..12.735 rows=40 loops=1)
+              Buffers: shared hit=1204
+              ->  Nested Loop  (cost=3163.99..3253.40 rows=40 width=523) (actual time=12.612..12.685 rows=40 loops=1)
+                    Buffers: shared hit=1084
+                    ->  Limit  (cost=3163.70..3163.80 rows=40 width=20) (actual time=12.597..12.603 rows=40 loops=1)
+                          Buffers: shared hit=964
+                          ->  Sort  (cost=3163.70..3174.31 rows=4244 width=20) (actual time=12.596..12.600 rows=40 loops=1)
+                                Sort Key: (row_number() OVER (?))
+                                Sort Method: top-N heapsort  Memory: 27kB
+                                Buffers: shared hit=964
+                                ->  WindowAgg  (cost=2934.06..3029.55 rows=4244 width=20) (actual time=12.174..12.485 rows=1203 loops=1)
+                                      Buffers: shared hit=964
+                                      ->  Sort  (cost=2934.06..2944.67 rows=4244 width=12) (actual time=12.166..12.210 rows=1203 loops=1)
+                                            Sort Key: (ts_rank_cd(c_1.tsv, '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery, 1)) DESC, c_1.id
+                                            Sort Method: quicksort  Memory: 95kB
+                                            Buffers: shared hit=964
+                                            ->  Hash Join  (cost=117.72..2678.34 rows=4244 width=12) (actual time=0.869..11.847 rows=1203 loops=1)
+                                                  Hash Cond: (c_1.document_id = d_1.id)
+                                                  Buffers: shared hit=964
+                                                  ->  Bitmap Heap Scan on chunks c_1  (cost=53.51..2592.35 rows=4244 width=542) (actual time=0.353..1.404 rows=1203 loops=1)
+                                                        Recheck Cond: (tsv @@ '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery)
+                                                        Heap Blocks: exact=935
+                                                        Buffers: shared hit=956
+                                                        ->  Bitmap Index Scan on chunks_tsv_idx  (cost=0.00..52.45 rows=4244 width=0) (actual time=0.270..0.270 rows=1203 loops=1)
+                                                              Index Cond: (tsv @@ '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery)
+                                                              Buffers: shared hit=21
+                                                  ->  Hash  (cost=39.15..39.15 rows=2005 width=8) (actual time=0.318..0.318 rows=2005 loops=1)
+                                                        Buckets: 2048  Batches: 1  Memory Usage: 95kB
+                                                        Buffers: shared hit=8
+                                                        ->  Index Only Scan using documents_pkey on documents d_1  (cost=0.28..39.15 rows=2005 width=8) (actual time=0.007..0.149 rows=2005 loops=1)
+                                                              Heap Fetches: 0
+                                                              Buffers: shared hit=8
+                    ->  Index Scan using chunks_pkey on chunks c  (cost=0.29..2.23 rows=1 width=503) (actual time=0.002..0.002 rows=1 loops=40)
+                          Index Cond: (id = c_1.id)
+                          Buffers: shared hit=120
+              ->  Index Scan using documents_pkey on documents d  (cost=0.28..0.30 rows=1 width=67) (actual time=0.001..0.001 rows=1 loops=40)
+                    Index Cond: (id = c.document_id)
+                    Buffers: shared hit=120
+Planning:
+  Buffers: shared hit=31
+Planning Time: 1.152 ms
+Execution Time: 12.829 ms
+
+=== vector arm only ===
+query: 'fraud loss rate basis points' filters: none
+
+Limit  (cost=682.06..682.09 rows=10 width=606) (actual time=2.395..2.399 rows=10 loops=1)
+  Buffers: shared hit=1653 read=1
+  CTE vec
+    ->  Limit  (cost=546.05..576.67 rows=40 width=16) (actual time=1.830..2.095 rows=40 loops=1)
+          Buffers: shared hit=1413 read=1
+          ->  Nested Loop  (cost=546.05..15280.14 rows=19248 width=16) (actual time=1.829..2.092 rows=40 loops=1)
+                Buffers: shared hit=1413 read=1
+                ->  Index Scan using chunks_embedding_hnsw_idx on chunks c_1  (cost=545.76..14158.34 rows=19248 width=34) (actual time=1.787..1.825 rows=40 loops=1)
+                      Order By: (embedding <=> '[...768 dims...]'::vector)
+                      Buffers: shared hit=1212 read=1
+                ->  Memoize  (cost=0.29..0.31 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=40)
+                      Cache Key: c_1.document_id
+                      Cache Mode: logical
+                      Hits: 0  Misses: 40  Evictions: 0  Overflows: 0  Memory Usage: 5kB
+                      Buffers: shared hit=81
+                      ->  Index Only Scan using documents_pkey on documents d_1  (cost=0.28..0.30 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=40)
+                            Index Cond: (id = c_1.document_id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=81
+  ->  Sort  (cost=105.39..105.49 rows=40 width=606) (actual time=2.394..2.396 rows=10 loops=1)
+        Sort Key: (('1'::double precision / (('60'::smallint + (row_number() OVER (?))))::double precision)) DESC, c.id
+        Sort Method: top-N heapsort  Memory: 35kB
+        Buffers: shared hit=1653 read=1
+        ->  Nested Loop  (cost=2.43..104.53 rows=40 width=606) (actual time=2.223..2.348 rows=40 loops=1)
+              Buffers: shared hit=1653 read=1
+              ->  Nested Loop  (cost=2.15..92.26 rows=40 width=527) (actual time=2.213..2.288 rows=40 loops=1)
+                    Buffers: shared hit=1533 read=1
+                    ->  WindowAgg  (cost=1.86..2.66 rows=40 width=24) (actual time=2.194..2.205 rows=40 loops=1)
+                          Buffers: shared hit=1413 read=1
+                          ->  Sort  (cost=1.86..1.96 rows=40 width=16) (actual time=2.118..2.120 rows=40 loops=1)
+                                Sort Key: vec.dist, vec.id
+                                Sort Method: quicksort  Memory: 26kB
+                                Buffers: shared hit=1413 read=1
+                                ->  CTE Scan on vec  (cost=0.00..0.80 rows=40 width=16) (actual time=1.831..2.103 rows=40 loops=1)
+                                      Buffers: shared hit=1413 read=1
+                    ->  Index Scan using chunks_pkey on chunks c  (cost=0.29..2.23 rows=1 width=503) (actual time=0.002..0.002 rows=1 loops=40)
+                          Index Cond: (id = vec.id)
+                          Buffers: shared hit=120
+              ->  Index Scan using documents_pkey on documents d  (cost=0.28..0.30 rows=1 width=67) (actual time=0.001..0.001 rows=1 loops=40)
+                    Index Cond: (id = c.document_id)
+                    Buffers: shared hit=120
+Planning:
+  Buffers: shared hit=25
+Planning Time: 0.481 ms
+Execution Time: 2.470 ms
+
+=== hybrid (both arms + RRF in one statement) ===
+query: 'fraud loss rate basis points' filters: none
+
+Limit  (cost=3847.71..3847.74 rows=10 width=606) (actual time=14.627..14.634 rows=10 loops=1)
+  Buffers: shared hit=2822
+  CTE vec
+    ->  Limit  (cost=546.05..576.67 rows=40 width=16) (actual time=1.276..1.520 rows=40 loops=1)
+          Buffers: shared hit=1414
+          ->  Nested Loop  (cost=546.05..15280.14 rows=19248 width=16) (actual time=1.275..1.516 rows=40 loops=1)
+                Buffers: shared hit=1414
+                ->  Index Scan using chunks_embedding_hnsw_idx on chunks c_2  (cost=545.76..14158.34 rows=19248 width=34) (actual time=1.240..1.276 rows=40 loops=1)
+                      Order By: (embedding <=> '[...768 dims...]'::vector)
+                      Buffers: shared hit=1213
+                ->  Memoize  (cost=0.29..0.31 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=40)
+                      Cache Key: c_2.document_id
+                      Cache Mode: logical
+                      Hits: 0  Misses: 40  Evictions: 0  Overflows: 0  Memory Usage: 5kB
+                      Buffers: shared hit=81
+                      ->  Index Only Scan using documents_pkey on documents d_2  (cost=0.28..0.30 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=40)
+                            Index Cond: (id = c_2.document_id)
+                            Heap Fetches: 0
+                            Buffers: shared hit=81
+  ->  Sort  (cost=3271.05..3271.15 rows=40 width=606) (actual time=14.627..14.632 rows=10 loops=1)
+        Sort Key: ((COALESCE(('1'::double precision / (('60'::smallint + l.rnk))::double precision), '0'::double precision) + COALESCE(('1'::double precision / (('60'::smallint + (row_number() OVER (?))))::double precision), '0'::double precision))) DESC, c.id
+        Sort Method: top-N heapsort  Memory: 37kB
+        Buffers: shared hit=2822
+        ->  Nested Loop  (cost=3167.13..3270.18 rows=40 width=606) (actual time=14.342..14.572 rows=74 loops=1)
+              Buffers: shared hit=2822
+              ->  Nested Loop  (cost=3166.86..3257.52 rows=40 width=547) (actual time=14.337..14.482 rows=74 loops=1)
+                    Buffers: shared hit=2600
+                    ->  Hash Full Join  (cost=3166.57..3168.32 rows=40 width=44) (actual time=14.331..14.358 rows=74 loops=1)
+                          Hash Cond: (vec.id = l.id)
+                          Buffers: shared hit=2378
+                          ->  WindowAgg  (cost=1.86..2.66 rows=40 width=24) (actual time=1.542..1.553 rows=40 loops=1)
+                                Buffers: shared hit=1414
+                                ->  Sort  (cost=1.86..1.96 rows=40 width=16) (actual time=1.539..1.541 rows=40 loops=1)
+                                      Sort Key: vec.dist, vec.id
+                                      Sort Method: quicksort  Memory: 26kB
+                                      Buffers: shared hit=1414
+                                      ->  CTE Scan on vec  (cost=0.00..0.80 rows=40 width=16) (actual time=1.278..1.528 rows=40 loops=1)
+                                            Buffers: shared hit=1414
+                          ->  Hash  (cost=3164.20..3164.20 rows=40 width=20) (actual time=12.784..12.788 rows=40 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                Buffers: shared hit=964
+                                ->  Subquery Scan on l  (cost=3163.70..3164.20 rows=40 width=20) (actual time=12.769..12.780 rows=40 loops=1)
+                                      Buffers: shared hit=964
+                                      ->  Limit  (cost=3163.70..3163.80 rows=40 width=20) (actual time=12.768..12.775 rows=40 loops=1)
+                                            Buffers: shared hit=964
+                                            ->  Sort  (cost=3163.70..3174.31 rows=4244 width=20) (actual time=12.767..12.770 rows=40 loops=1)
+                                                  Sort Key: (row_number() OVER (?))
+                                                  Sort Method: top-N heapsort  Memory: 27kB
+                                                  Buffers: shared hit=964
+                                                  ->  WindowAgg  (cost=2934.06..3029.55 rows=4244 width=20) (actual time=12.421..12.656 rows=1203 loops=1)
+                                                        Buffers: shared hit=964
+                                                        ->  Sort  (cost=2934.06..2944.67 rows=4244 width=12) (actual time=12.413..12.457 rows=1203 loops=1)
+                                                              Sort Key: (ts_rank_cd(c_1.tsv, '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery, 1)) DESC, c_1.id
+                                                              Sort Method: quicksort  Memory: 95kB
+                                                              Buffers: shared hit=964
+                                                              ->  Hash Join  (cost=117.72..2678.34 rows=4244 width=12) (actual time=0.950..12.077 rows=1203 loops=1)
+                                                                    Hash Cond: (c_1.document_id = d_1.id)
+                                                                    Buffers: shared hit=964
+                                                                    ->  Bitmap Heap Scan on chunks c_1  (cost=53.51..2592.35 rows=4244 width=542) (actual time=0.391..1.431 rows=1203 loops=1)
+                                                                          Recheck Cond: (tsv @@ '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery)
+                                                                          Heap Blocks: exact=935
+                                                                          Buffers: shared hit=956
+                                                                          ->  Bitmap Index Scan on chunks_tsv_idx  (cost=0.00..52.45 rows=4244 width=0) (actual time=0.307..0.307 rows=1203 loops=1)
+                                                                                Index Cond: (tsv @@ '''basi'' | ''fraud'' | ''loss'' | ''point'' | ''rate'' | ''basis'' | ''fraudu'' | ''loss'' | ''points'' | ''rate'''::tsquery)
+                                                                                Buffers: shared hit=21
+                                                                    ->  Hash  (cost=39.15..39.15 rows=2005 width=8) (actual time=0.337..0.337 rows=2005 loops=1)
+                                                                          Buckets: 2048  Batches: 1  Memory Usage: 95kB
+                                                                          Buffers: shared hit=8
+                                                                          ->  Index Only Scan using documents_pkey on documents d_1  (cost=0.28..39.15 rows=2005 width=8) (actual time=0.019..0.163 rows=2005 loops=1)
+                                                                                Heap Fetches: 0
+                                                                                Buffers: shared hit=8
+                    ->  Index Scan using chunks_pkey on chunks c  (cost=0.29..2.23 rows=1 width=503) (actual time=0.001..0.001 rows=1 loops=74)
+                          Index Cond: (id = COALESCE(l.id, vec.id))
+                          Buffers: shared hit=222
+              ->  Index Scan using documents_pkey on documents d  (cost=0.28..0.30 rows=1 width=67) (actual time=0.001..0.001 rows=1 loops=74)
+                    Index Cond: (id = c.document_id)
+                    Buffers: shared hit=222
+Planning:
+  Buffers: shared hit=38
+Planning Time: 1.367 ms
+Execution Time: 14.715 ms
+
+=== hybrid with a company filter ===
+query: 'net revenue' filters: {'company': 'Harborlight Payments Ltd'}
+
+Limit  (cost=51.12..51.15 rows=10 width=606) (actual time=0.281..0.284 rows=9 loops=1)
+  Buffers: shared hit=99
+  CTE vec
+    ->  Limit  (cost=10.91..10.93 rows=10 width=16) (actual time=0.050..0.051 rows=9 loops=1)
+          Buffers: shared hit=36
+          ->  Sort  (cost=10.91..10.93 rows=10 width=16) (actual time=0.050..0.051 rows=9 loops=1)
+                Sort Key: ((c_2.embedding <=> '[...768 dims...]'::vector))
+                Sort Method: quicksort  Memory: 25kB
+                Buffers: shared hit=36
+                ->  Nested Loop  (cost=0.56..10.74 rows=10 width=16) (actual time=0.021..0.048 rows=9 loops=1)
+                      Buffers: shared hit=36
+                      ->  Index Scan using documents_company_year_idx on documents d_2  (cost=0.28..2.50 rows=1 width=8) (actual time=0.006..0.006 rows=1 loops=1)
+                            Index Cond: (lower(company) = 'harborlight payments ltd'::text)
+                            Buffers: shared hit=3
+                      ->  Index Scan using chunks_document_pages_idx on chunks c_2  (cost=0.29..8.12 rows=10 width=34) (actual time=0.001..0.003 rows=9 loops=1)
+                            Index Cond: (document_id = d_2.id)
+                            Buffers: shared hit=6
+  ->  Sort  (cost=40.19..40.22 rows=10 width=606) (actual time=0.281..0.282 rows=9 loops=1)
+        Sort Key: ((COALESCE(('1'::double precision / (('60'::smallint + l.rnk))::double precision), '0'::double precision) + COALESCE(('1'::double precision / (('60'::smallint + (row_number() OVER (?))))::double precision), '0'::double precision))) DESC, c.id
+        Sort Method: quicksort  Memory: 32kB
+        Buffers: shared hit=99
+        ->  Nested Loop  (cost=11.99..40.03 rows=10 width=606) (actual time=0.241..0.266 rows=9 loops=1)
+              Buffers: shared hit=99
+              ->  Nested Loop  (cost=11.71..36.86 rows=10 width=547) (actual time=0.238..0.255 rows=9 loops=1)
+                    Buffers: shared hit=72
+                    ->  Hash Full Join  (cost=11.42..11.81 rows=10 width=44) (actual time=0.235..0.242 rows=9 loops=1)
+                          Hash Cond: (vec.id = l.id)
+                          Buffers: shared hit=45
+                          ->  WindowAgg  (cost=0.37..0.57 rows=10 width=24) (actual time=0.055..0.057 rows=9 loops=1)
+                                Buffers: shared hit=36
+                                ->  Sort  (cost=0.37..0.39 rows=10 width=16) (actual time=0.054..0.055 rows=9 loops=1)
+                                      Sort Key: vec.dist, vec.id
+                                      Sort Method: quicksort  Memory: 25kB
+                                      Buffers: shared hit=36
+                                      ->  CTE Scan on vec  (cost=0.00..0.20 rows=10 width=16) (actual time=0.050..0.052 rows=9 loops=1)
+                                            Buffers: shared hit=36
+                          ->  Hash  (cost=10.99..10.99 rows=5 width=20) (actual time=0.170..0.171 rows=4 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=9
+                                ->  Subquery Scan on l  (cost=10.93..10.99 rows=5 width=20) (actual time=0.168..0.169 rows=4 loops=1)
+                                      Buffers: shared hit=9
+                                      ->  Limit  (cost=10.93..10.94 rows=5 width=20) (actual time=0.167..0.168 rows=4 loops=1)
+                                            Buffers: shared hit=9
+                                            ->  Sort  (cost=10.93..10.94 rows=5 width=20) (actual time=0.167..0.168 rows=4 loops=1)
+                                                  Sort Key: (row_number() OVER (?))
+                                                  Sort Method: quicksort  Memory: 25kB
+                                                  Buffers: shared hit=9
+                                                  ->  WindowAgg  (cost=10.76..10.87 rows=5 width=20) (actual time=0.160..0.162 rows=4 loops=1)
+                                                        Buffers: shared hit=9
+                                                        ->  Sort  (cost=10.76..10.77 rows=5 width=12) (actual time=0.155..0.156 rows=4 loops=1)
+                                                              Sort Key: (ts_rank_cd(c_1.tsv, '''net'' | ''revenu'' | ''net'' | ''revenue'''::tsquery, 1)) DESC, c_1.id
+                                                              Sort Method: quicksort  Memory: 25kB
+                                                              Buffers: shared hit=9
+                                                              ->  Nested Loop  (cost=0.56..10.70 rows=5 width=12) (actual time=0.131..0.147 rows=4 loops=1)
+                                                                    Buffers: shared hit=9
+                                                                    ->  Index Scan using documents_company_year_idx on documents d_1  (cost=0.28..2.50 rows=1 width=8) (actual time=0.017..0.017 rows=1 loops=1)
+                                                                          Index Cond: (lower(company) = 'harborlight payments ltd'::text)
+                                                                          Buffers: shared hit=3
+                                                                    ->  Index Scan using chunks_document_pages_idx on chunks c_1  (cost=0.29..8.14 rows=5 width=542) (actual time=0.015..0.022 rows=4 loops=1)
+                                                                          Index Cond: (document_id = d_1.id)
+                                                                          Filter: (tsv @@ '''net'' | ''revenu'' | ''net'' | ''revenue'''::tsquery)
+                                                                          Rows Removed by Filter: 5
+                                                                          Buffers: shared hit=6
+                    ->  Index Scan using chunks_pkey on chunks c  (cost=0.29..2.51 rows=1 width=503) (actual time=0.001..0.001 rows=1 loops=9)
+                          Index Cond: (id = COALESCE(l.id, vec.id))
+                          Buffers: shared hit=27
+              ->  Index Scan using documents_pkey on documents d  (cost=0.28..0.30 rows=1 width=67) (actual time=0.001..0.001 rows=1 loops=9)
+                    Index Cond: (id = c.document_id)
+                    Buffers: shared hit=27
+Planning:
+  Buffers: shared hit=38
+Planning Time: 1.359 ms
+Execution Time: 0.402 ms

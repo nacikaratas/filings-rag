@@ -1,0 +1,32 @@
+pgvector 1.0.0 · 20,000 vectors × 768 dims · 100 queries · k=10
+
+Exact scan (no index): mean 57.7 ms
+
+| m | ef_construction | build | index size | ef_search | recall@10 | mean latency | p95 latency |
+|---|---|---|---|---|---|---|---|
+| 8 | 32 | 4.1 s | 78 MB | 10 | 0.548 | 1.78 ms | 2.01 ms |
+| 8 | 32 | 4.1 s | 78 MB | 20 | 0.634 | 1.75 ms | 1.96 ms |
+| 8 | 32 | 4.1 s | 78 MB | 40 | 0.772 | 1.90 ms | 2.45 ms |
+| 8 | 32 | 4.1 s | 78 MB | 80 | 0.899 | 2.12 ms | 2.75 ms |
+| 8 | 32 | 4.1 s | 78 MB | 160 | 0.935 | 2.25 ms | 2.86 ms |
+| 8 | 32 | 4.1 s | 78 MB | 320 | 0.958 | 2.54 ms | 3.42 ms |
+| 16 | 64 | 8.0 s | 78 MB | 10 | 0.850 | 1.75 ms | 2.12 ms |
+| 16 | 64 | 8.0 s | 78 MB | 20 | 0.921 | 1.79 ms | 1.98 ms |
+| 16 | 64 | 8.0 s | 78 MB | 40 | 0.964 | 1.98 ms | 2.34 ms |
+| 16 | 64 | 8.0 s | 78 MB | 80 | 1.000 | 2.21 ms | 2.66 ms |
+| 16 | 64 | 8.0 s | 78 MB | 160 | 1.000 | 2.42 ms | 3.01 ms |
+| 16 | 64 | 8.0 s | 78 MB | 320 | 1.000 | 2.76 ms | 3.29 ms |
+| 32 | 128 | 21.5 s | 78 MB | 10 | 0.959 | 1.99 ms | 2.44 ms |
+| 32 | 128 | 21.5 s | 78 MB | 20 | 0.986 | 2.08 ms | 2.66 ms |
+| 32 | 128 | 21.5 s | 78 MB | 40 | 1.000 | 2.24 ms | 2.73 ms |
+| 32 | 128 | 21.5 s | 78 MB | 80 | 1.000 | 2.44 ms | 2.85 ms |
+| 32 | 128 | 21.5 s | 78 MB | 160 | 1.000 | 2.78 ms | 3.40 ms |
+| 32 | 128 | 21.5 s | 78 MB | 320 | 1.000 | 3.34 ms | 3.78 ms |
+
+Filtered query (`WHERE grp = ?`, ~2% of rows), m=16, ef_search=40, LIMIT 10:
+
+| hnsw.iterative_scan | mean rows returned | recall@10 | mean latency |
+|---|---|---|---|
+| off | 9.7 | 0.967 | 4.10 ms |
+| relaxed_order | 10.0 | 1.000 | 4.02 ms |
+| strict_order | 10.0 | 1.000 | 4.13 ms |
