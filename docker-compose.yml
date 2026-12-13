@@ -1,0 +1,46 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: filings
+    ports:
+      - "5436:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d filings"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/filings
+      CORS_ORIGINS: http://localhost:3005
+      # hashing (default, keyless) or openai: any OpenAI-compatible /embeddings endpoint (768 dims)
+      EMBEDDER: ${EMBEDDER:-hashing}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-004}
+      # extractive (default, keyless) or openai: any OpenAI-compatible /chat/completions endpoint
+      ANSWER_WRITER: ${ANSWER_WRITER:-extractive}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.0-flash}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3005:3005"
+    depends_on:
+      api:
+        condition: service_healthy

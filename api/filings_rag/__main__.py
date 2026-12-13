@@ -74,6 +74,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if settings.seed_on_start and not container.repo.list_documents():
         ingest_corpus(container, settings.corpus_dir)
+        if container.repo.latest_eval_run() is None and settings.eval_file.exists():
+            # a fresh demo stack shows its evaluation right away (a few seconds on the bundled corpus)
+            from filings_rag.application.evaluate import load_questions
+
+            summary, items = container.evaluation.run(load_questions(settings.eval_file))
+            config = {"embedder": container.embedder.name, "writer": container.writer.name}
+            container.repo.save_eval_run(config, summary, items)
     import uvicorn
 
     from filings_rag.interface.api import create_app
