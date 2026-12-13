@@ -1,0 +1,44 @@
+{"id": "q01", "language": "turkish", "question": "Ledgerline'ın 2025 yılı hasılatı ne kadar oldu?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["4.820,5"], "kind": "fact"}
+{"id": "q02", "language": "turkish", "question": "Ledgerline 2025 yılı sonunda kaç çalışan istihdam ediyordu?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["1.240"], "kind": "fact"}
+{"id": "q03", "language": "turkish", "question": "Ledgerline'ın 2025 net dönem kârı kaç milyon TL?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["512,9"], "kind": "table"}
+{"id": "q04", "language": "turkish", "question": "2025 yılında Ledgerline'ın yıllık yinelenen geliri (ARR) ne kadar?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["2.910,0"], "kind": "fact"}
+{"id": "q05", "language": "turkish", "question": "Ledgerline'da 2025'te müşteri kaybı oranı yüzde kaç?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["4,1"], "kind": "fact"}
+{"id": "q06", "language": "turkish", "question": "Ledgerline 2025'te döviz yükümlülüklerinin ne kadarını vadeli işlemlerle korudu?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["70"], "kind": "fact"}
+{"id": "q07", "language": "turkish", "question": "Ledgerline yönetimi 2026 için hasılat artışını ne kadar bekliyor?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["15-20"], "kind": "fact"}
+{"id": "q08", "language": "turkish", "question": "Ledgerline'ın Defterhane Danışmanlık'taki sahiplik oranı 2025'te yüzde kaç oldu?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["80"], "kind": "table"}
+{"id": "q09", "language": "turkish", "question": "Ledgerline veri merkezlerinde 2025'te elektriğin yüzde kaçı yenilenebilir kaynaklardan geldi?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["78"], "kind": "fact"}
+{"id": "q10", "language": "turkish", "question": "Ledgerline 2025 yılında ne kadar ödeme hacmi işledi?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["38,6"], "kind": "fact"}
+{"id": "q11", "language": "turkish", "question": "Ledgerline'ın 2024 yılı hasılatı ne kadar?", "filings": ["ledgerline-2024-faaliyet-raporu", "ledgerline-2025-faaliyet-raporu"], "facts": ["4.071,4"], "kind": "filter"}
+{"id": "q12", "language": "turkish", "question": "2024 yılında Ledgerline'da kaç çalışan vardı?", "filings": ["ledgerline-2024-faaliyet-raporu"], "facts": ["1.105"], "kind": "filter"}
+{"id": "q13", "language": "turkish", "question": "Ledgerline'ın FAVÖK marjı yüzde kaç oldu?", "filings": ["ledgerline-2024-faaliyet-raporu"], "facts": ["20,6"], "kind": "filter", "filters": {"fiscal_year": 2024}}
+{"id": "q14", "language": "turkish", "question": "Ledgerline'ın FAVÖK marjı yüzde kaç oldu?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["21,3"], "kind": "filter", "filters": {"fiscal_year": 2025}}
+{"id": "q15", "language": "turkish", "question": "Ledgerline Berlin'de hangi şirketi kurdu?", "filings": ["ledgerline-2024-faaliyet-raporu", "ledgerline-2025-faaliyet-raporu"], "facts": ["Ledgerline Teknoloji GmbH"], "kind": "fact"}
+{"id": "q16", "language": "turkish", "question": "Ledgerline'ın sera gazı emisyonu 2025'te ne kadardı?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["3.420"], "kind": "paraphrase"}
+{"id": "q17", "language": "english", "question": "What was Harborlight's net revenue in 2025?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["612.4"], "kind": "fact"}
+{"id": "q18", "language": "english", "question": "How many active merchants did Harborlight serve at the end of 2025?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["41,200"], "kind": "fact"}
+{"id": "q19", "language": "english", "question": "How fast are Harborlight's card authorisations after the platform migration?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["140"], "kind": "paraphrase"}
+{"id": "q20", "language": "english", "question": "What was Harborlight's free cash flow in 2025?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["88.0"], "kind": "table"}
+{"id": "q21", "language": "english", "question": "What is Harborlight's take rate?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["1.04"], "kind": "fact"}
+{"id": "q22", "language": "english", "question": "How much does Harborlight lose to fraud relative to payment volume?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["2.1", "basis points"], "kind": "paraphrase"}
+{"id": "q23", "language": "english", "question": "Will Harborlight pay a dividend for 2025?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["do not intend to pay a dividend"], "kind": "fact"}
+{"id": "q24", "language": "english", "question": "Which licence does Harborlight plan to apply for in Lithuania?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["electronic money institution"], "kind": "fact"}
+{"id": "q25", "language": "english", "question": "What share of Harborlight's payment volume is open banking?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["14%"], "kind": "fact"}
+{"id": "q26", "language": "english", "question": "How reliable was Harborlight's authorisation platform in 2025?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["99.991"], "kind": "paraphrase"}
+{"id": "q27", "language": "english", "question": "What was Corvane Logistics' revenue in 2025?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["1,284.6"], "kind": "fact"}
+{"id": "q28", "language": "english", "question": "What total dividend per share did Corvane pay for 2025?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["9.6"], "kind": "fact"}
+{"id": "q29", "language": "english", "question": "What operating profit did Corvane's Poland segment make?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["36.7"], "kind": "table"}
+{"id": "q30", "language": "english", "question": "How much did Corvane pay to acquire Vistula Cold Chain?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["38"], "kind": "fact"}
+{"id": "q31", "language": "english", "question": "How did Corvane tackle its shortage of truck drivers?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["driver academy"], "kind": "paraphrase"}
+{"id": "q32", "language": "english", "question": "What emissions reduction has Corvane committed to by 2030?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["42%"], "kind": "fact"}
+{"id": "q33", "language": "english", "question": "How many parcels per month does Corvane's Gebze hub handle?", "filings": ["corvane-logistics-2025-annual-report"], "facts": ["1.9 million"], "kind": "fact"}
+{"id": "q34", "language": "turkish", "question": "Lodos Perakende pay başına ne kadar kâr payı dağıtacak?", "filings": ["lodos-perakende-2025-ozel-durum-aciklamalari"], "facts": ["2,40"], "kind": "fact"}
+{"id": "q35", "language": "turkish", "question": "Lodos Perakende'nin tahvil ihracındaki faiz oranı nedir?", "filings": ["lodos-perakende-2025-ozel-durum-aciklamalari"], "facts": ["46,5"], "kind": "fact"}
+{"id": "q36", "language": "turkish", "question": "Lodos Perakende'nin toplam mağaza sayısı kaça ulaştı?", "filings": ["lodos-perakende-2025-ozel-durum-aciklamalari"], "facts": ["612"], "kind": "fact"}
+{"id": "q37", "language": "turkish", "question": "Lodos Perakende'nin yeni uzun vadeli kredi notu nedir?", "filings": ["lodos-perakende-2025-ozel-durum-aciklamalari"], "facts": ["A+(tr)"], "kind": "table"}
+{"id": "q38", "language": "english", "question": "What was Ledgerline Holding's revenue in 2025?", "filings": ["ledgerline-2025-faaliyet-raporu"], "facts": ["4.820,5"], "kind": "cross_lingual"}
+{"id": "q39", "language": "english", "question": "How many stores does Lodos Perakende operate?", "filings": ["lodos-perakende-2025-ozel-durum-aciklamalari"], "facts": ["612"], "kind": "cross_lingual"}
+{"id": "q40", "language": "turkish", "question": "Harborlight'ın 2025 net geliri ne kadar?", "filings": ["harborlight-payments-2025-annual-report"], "facts": ["612.4"], "kind": "cross_lingual"}
+{"id": "q41", "language": "turkish", "question": "Ledgerline'ın 2025 yılında Japonya'daki satışları ne kadar?", "filings": [], "facts": [], "kind": "unanswerable"}
+{"id": "q42", "language": "english", "question": "What is the annual salary of Corvane's chief executive?", "filings": [], "facts": [], "kind": "unanswerable"}
+{"id": "q43", "language": "turkish", "question": "Lodos Perakende'nin 2023 yılı net kârı ne kadar?", "filings": [], "facts": [], "kind": "unanswerable"}
+{"id": "q44", "language": "english", "question": "How many employees does Harborlight have in Germany?", "filings": [], "facts": [], "kind": "unanswerable"}

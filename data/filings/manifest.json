@@ -1,0 +1,47 @@
+[
+  {
+    "file": "ledgerline-2025-faaliyet-raporu.pdf",
+    "slug": "ledgerline-2025-faaliyet-raporu",
+    "company": "Ledgerline Holding A.Ş.",
+    "title": "2025 Yılı Faaliyet Raporu",
+    "fiscal_year": 2025,
+    "doc_type": "annual_report",
+    "language": "turkish"
+  },
+  {
+    "file": "ledgerline-2024-faaliyet-raporu.pdf",
+    "slug": "ledgerline-2024-faaliyet-raporu",
+    "company": "Ledgerline Holding A.Ş.",
+    "title": "2024 Yılı Faaliyet Raporu",
+    "fiscal_year": 2024,
+    "doc_type": "annual_report",
+    "language": "turkish"
+  },
+  {
+    "file": "harborlight-payments-2025-annual-report.pdf",
+    "slug": "harborlight-payments-2025-annual-report",
+    "company": "Harborlight Payments Ltd",
+    "title": "Annual Report 2025",
+    "fiscal_year": 2025,
+    "doc_type": "annual_report",
+    "language": "english"
+  },
+  {
+    "file": "corvane-logistics-2025-annual-report.pdf",
+    "slug": "corvane-logistics-2025-annual-report",
+    "company": "Corvane Logistics plc",
+    "title": "Annual Report 2025",
+    "fiscal_year": 2025,
+    "doc_type": "annual_report",
+    "language": "english"
+  },
+  {
+    "file": "lodos-perakende-2025-ozel-durum-aciklamalari.pdf",
+    "slug": "lodos-perakende-2025-ozel-durum-aciklamalari",
+    "company": "Lodos Perakende A.Ş.",
+    "title": "2025 Özel Durum Açıklamaları",
+    "fiscal_year": 2025,
+    "doc_type": "material_event",
+    "language": "turkish"
+  }
+]
